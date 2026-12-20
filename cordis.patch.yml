@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-xiaoheihe-learn
+      name: '@local/dsh-xiaoheihe-learn'
+      config:
+        enabled: true
+        helperDir: 'E:\快点阅读\work\xiaoheihe-mcp'
+        timeoutMs: 90000

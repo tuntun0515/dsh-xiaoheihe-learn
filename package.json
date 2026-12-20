@@ -1,0 +1,14 @@
+{
+  "name": "@local/dsh-xiaoheihe-learn",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Read-only DSH bridge to Xiaoheihe (xiaoheihe.cn) via the MIT XIAOHEIHE_MCP helper: feed, post search, and post context. Network text is untrusted data; no posting/commenting/messaging.",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./package.json": "./package.json" },
+  "files": ["src", "cordis.patch.yml", "README.md", "CHANGELOG.md", "LICENSE"],
+  "keywords": ["dsh", "dsh-plugin", "xiaoheihe", "read-only", "agent-learning"],
+  "license": "MIT",
+  "engines": { "dsh": ">=0.2.1-rc.5" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
