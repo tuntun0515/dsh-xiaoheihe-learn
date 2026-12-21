@@ -27,10 +27,18 @@ if (a.action === 'feed') {
 } else if (a.action === 'search') {
   const q = String(a.query || '').trim();
   if (!q) { console.log(JSON.stringify({ action: 'search', error: 'query required' })); process.exit(0); }
-  const r = await client.searchGeneral({ keyword: q, limit });
-  const all = (r.result?.items ?? []);
-  const links = all.filter((it: any) => it.type === 'link').map((it: any) => pick(it.info ?? {}));
-  console.log(JSON.stringify({ action: 'search', query: q, status: r.status, raw_items: all.length, links }));
+  let r = await client.searchGeneral({ keyword: q, limit });
+  let all = (r.result?.items ?? []);
+  let links = all.filter((it: any) => it.type === 'link').map((it: any) => pick(it.info ?? {}));
+  let usedLimit = limit;
+  // Xiaoheihe sometimes returns only a spacer for a small limit; retry once with a wider page.
+  if (links.length === 0 && all.length > 0 && limit < 20) {
+    usedLimit = 20;
+    r = await client.searchGeneral({ keyword: q, limit: 20 });
+    all = (r.result?.items ?? []);
+    links = all.filter((it: any) => it.type === 'link').map((it: any) => pick(it.info ?? {}));
+  }
+  console.log(JSON.stringify({ action: 'search', query: q, status: r.status, limit_used: usedLimit, raw_items: all.length, links }));
 } else if (a.action === 'post') {
   const id = String(a.postId || '').trim();
   if (!id) { console.log(JSON.stringify({ action: 'post', error: 'post_id required' })); process.exit(0); }

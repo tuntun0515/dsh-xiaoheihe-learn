@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 — 2026-12-22
+- Search now retries once with a wider page (limit 20) when the first page contains only a spacer and no link; reports `limit_used` so callers can see the fallback.
+
 ## 0.1.1 — 2026-12-21
 - Do not override `XHH_CREDENTIALS` with an empty string when unset; let the helper fall back to its default local credentials file.
 

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-xiaoheihe-learn",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Read-only DSH bridge to Xiaoheihe (xiaoheihe.cn) via the MIT XIAOHEIHE_MCP helper: feed, post search, and post context. Network text is untrusted data; no posting/commenting/messaging.",
